@@ -18,6 +18,7 @@ room = "2.6.1"
 coroutines = "1.9.0"
 coil = "2.7.0"
 gson = "2.11.0"
+serialization = "1.7.3"
 permissions = "0.36.0"
 datastore = "1.1.1"
 ksp = "2.0.21-1.0.25"
@@ -68,6 +69,9 @@ coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coi
 # JSON
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 
+# Kotlin Serialization
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+
 # Permissions
 accompanist-permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "permissions" }
 
@@ -77,6 +81,7 @@ datastore-preferences = { group = "androidx.datastore", name = "datastore-prefer
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

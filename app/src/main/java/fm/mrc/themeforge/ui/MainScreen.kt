@@ -219,6 +219,15 @@ fun SettingsContent() {
         
         item {
             SettingsItem(
+                title = "Icon Pack Manager",
+                description = "Import and manage custom icon packs",
+                icon = Icons.Default.Apps,
+                onClick = { /* TODO: Navigate to icon pack manager */ }
+            )
+        }
+        
+        item {
+            SettingsItem(
                 title = "About",
                 description = "App information and credits",
                 icon = Icons.Default.Info,
