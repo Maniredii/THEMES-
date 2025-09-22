@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Themes app project"
+rootProject.name = "ThemeForge"
 include(":app")
  

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path name="exports" path="exports/" />
+    <files-path name="themes" path="themes/" />
+    <files-path name="wallpapers" path="wallpapers/" />
+    <files-path name="icons" path="icons/" />
+    <files-path name="backups" path="backups/" />
+</paths>
