@@ -36,7 +36,7 @@ import coil.compose.rememberAsyncImagePainter
 import fm.mrc.themeforge.data.model.InstalledApp
 import fm.mrc.themeforge.services.ThemeColors
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun LauncherScreen(
     viewModel: LauncherViewModel,
@@ -56,7 +56,7 @@ fun LauncherScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                Color(themeColors?.backgroundColor ?: 0xFF000000)
+                Color(themeColors?.backgroundColor ?: 0xFF000000.toInt())
             )
     ) {
         Column {
@@ -75,7 +75,7 @@ fun LauncherScreen(
                     } else {
                         Text(
                             text = "ThemeForge Launcher",
-                            color = Color(themeColors?.textColor ?: 0xFFFFFFFF)
+                            color = Color(themeColors?.textColor ?: 0xFFFFFFFF.toInt())
                         )
                     }
                 },
@@ -84,7 +84,7 @@ fun LauncherScreen(
                         Icon(
                             Icons.Default.Settings,
                             contentDescription = "Open ThemeForge",
-                            tint = Color(themeColors?.primaryColor ?: 0xFF6200EE)
+                            tint = Color(themeColors?.primaryColor ?: 0xFF6200EE.toInt())
                         )
                     }
                 },
@@ -93,22 +93,23 @@ fun LauncherScreen(
                         Icon(
                             if (showSearch) Icons.Default.Close else Icons.Default.Search,
                             contentDescription = if (showSearch) "Close search" else "Search",
-                            tint = Color(themeColors?.primaryColor ?: 0xFF6200EE)
+                            tint = Color(themeColors?.primaryColor ?: 0xFF6200EE.toInt())
                         )
                     }
                     
+                    @Suppress("DEPRECATION")
                     IconButton(onClick = { 
                         viewMode = if (viewMode == ViewMode.GRID) ViewMode.LIST else ViewMode.GRID 
                     }) {
                         Icon(
                             if (viewMode == ViewMode.GRID) Icons.Default.List else Icons.Default.GridView,
                             contentDescription = "Change view mode",
-                            tint = Color(themeColors?.primaryColor ?: 0xFF6200EE)
+                            tint = Color(themeColors?.primaryColor ?: 0xFF6200EE.toInt())
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(themeColors?.backgroundColor ?: 0xFF000000)
+                    containerColor = Color(themeColors?.backgroundColor ?: 0xFF000000.toInt())
                 )
             )
             
@@ -119,7 +120,7 @@ fun LauncherScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
-                        color = Color(themeColors?.primaryColor ?: 0xFF6200EE)
+                        color = Color(themeColors?.primaryColor ?: 0xFF6200EE.toInt())
                     )
                 }
             } else {
@@ -229,7 +230,7 @@ fun AppGridItem(
                 modifier = Modifier
                     .size(56.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(themeColors?.primaryColor ?: 0xFF6200EE)),
+                    .background(Color(themeColors?.primaryColor ?: 0xFF6200EE.toInt())),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -245,7 +246,7 @@ fun AppGridItem(
         // App name
         Text(
             text = app.appName,
-            color = Color(themeColors?.textColor ?: 0xFFFFFFFF),
+            color = Color(themeColors?.textColor ?: 0xFFFFFFFF.toInt()),
             fontSize = 12.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -267,7 +268,7 @@ fun AppListItem(
             .fillMaxWidth()
             .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(
-            containerColor = Color(themeColors?.backgroundColor ?: 0xFF1E1E1E)
+            containerColor = Color(themeColors?.backgroundColor ?: 0xFF1E1E1E.toInt())
         )
     ) {
         Row(
@@ -300,7 +301,7 @@ fun AppListItem(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(themeColors?.primaryColor ?: 0xFF6200EE)),
+                        .background(Color(themeColors?.primaryColor ?: 0xFF6200EE.toInt())),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -318,14 +319,14 @@ fun AppListItem(
             ) {
                 Text(
                     text = app.appName,
-                    color = Color(themeColors?.textColor ?: 0xFFFFFFFF),
+                    color = Color(themeColors?.textColor ?: 0xFFFFFFFF.toInt()),
                     fontSize = 16.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = app.packageName,
-                    color = Color(themeColors?.textColor ?: 0xFFFFFFFF).copy(alpha = 0.7f),
+                    color = Color(themeColors?.textColor ?: 0xFFFFFFFF.toInt()).copy(alpha = 0.7f),
                     fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -336,7 +337,7 @@ fun AppListItem(
                 Icon(
                     Icons.Default.Shield,
                     contentDescription = "System app",
-                    tint = Color(themeColors?.secondaryColor ?: 0xFF03DAC6),
+                    tint = Color(themeColors?.secondaryColor ?: 0xFF03DAC6.toInt()),
                     modifier = Modifier.size(16.dp)
                 )
             }

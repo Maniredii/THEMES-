@@ -3,6 +3,7 @@ package fm.mrc.themeforge.data.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
+import androidx.room.Index
 
 @Entity(
     tableName = "system_icons",
@@ -13,6 +14,9 @@ import androidx.room.ForeignKey
             childColumns = ["themePackId"],
             onDelete = ForeignKey.CASCADE
         )
+    ],
+    indices = [
+        Index(value = ["themePackId"])
     ]
 )
 data class SystemIcon(
